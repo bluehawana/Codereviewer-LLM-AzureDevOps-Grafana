@@ -1,4 +1,4 @@
-// Azure DevOps PR Reviewer Setup Guide
+# Setup Guide
 
 ## Prerequisites
 
@@ -31,9 +31,33 @@
   "server": {
     "port": 3000,
     "webhookSecret": "your-secret-string"
+  },
+  "reviewEnginePort": 3001,
+  "review": {
+    "analyzeAllFiles": false,
+    "maxFileSizeKB": 100,
+    "ignorePatterns": ["node_modules", "*.lock", "*.min.js"],
+    "reviewPolicies": {
+      "security": true,
+      "bestPractices": true,
+      "complexity": true,
+      "documentation": true
+    }
   }
 }
 ```
+
+### Configuration Details
+
+| Setting | Description |
+|---------|-------------|
+| `azureDevOps.organization` | Your Azure DevOps organization name |
+| `azureDevOps.project` | Your project name |
+| `azureDevOps.repositoryId` | The UUID of your repository (found in repo URL) |
+| `azureDevOps.pat` | PAT with `code:write` scope |
+| `claude.apiKey` | Your Anthropic API key |
+| `teams.webhookUrl` | Teams Incoming Webhook URL |
+| `server.webhookSecret` | Secret for webhook validation |
 
 ## Installation
 
