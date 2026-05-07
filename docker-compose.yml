@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  webhook-server:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    volumes:
+      - ./logs:/app/logs
+      - ./config:/app/config
+    depends_on:
+      - review-engine
+
+  review-engine:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - REVIEW_ENGINE_PORT=3001
+    volumes:
+      - ./logs:/app/logs
+      - ./config:/app/config
+
+  teams-notifier:
+    build: .
+    volumes:
+      - ./logs:/app/logs
+      - ./config:/app/config

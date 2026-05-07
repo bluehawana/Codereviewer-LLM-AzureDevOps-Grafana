@@ -1,0 +1,19 @@
+{
+  "name": "codereviewerllm",
+  "version": "1.0.0",
+  "description": "Azure DevOps PR review bot with Claude AI",
+  "scripts": {
+    "start": "node webhook-server/src/index.js",
+    "review-engine": "node review-engine/src/index.js",
+    "teams-notifier": "node teams-notifier/src/index.js",
+    "dev": "concurrently \"npm run start\" \"npm run review-engine\""
+  },
+  "keywords": [
+    "azure-devops",
+    "code-review",
+    "claude",
+    "teams"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "azureDevOps": {
+    "organization": "your-org",
+    "project": "your-project",
+    "repositoryId": "your-repo-id",
+    "pat": "your-personal-access-token"
+  },
+  "claude": {
+    "apiKey": "your-claude-api-key",
+    "model": "claude-sonnet-4-6"
+  },
+  "teams": {
+    "webhookUrl": "your-teams-webhook-url",
+    "channelName": "dev-team"
+  },
+  "server": {
+    "port": 3000,
+    "webhookSecret": "generate-a-secret-string"
+  },
+  "reviewEnginePort": 3001,
+  "review": {
+    "analyzeAllFiles": false,
+    "maxFileSizeKB": 100,
+    "ignorePatterns": ["node_modules", "*.lock", "*.min.js"],
+    "reviewPolicies": {
+      "security": true,
+      "bestPractices": true,
+      "complexity": true,
+      "documentation": true
+    }
+  }
+}

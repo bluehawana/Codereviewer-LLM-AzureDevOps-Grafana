@@ -1,0 +1,18 @@
+// Splunk HEC log format for webhook events
+{
+  "time": "{{timestamp}}",
+  "host": "codereviewerllm",
+  "source": "azure-devops-webhook",
+  "sourcetype": "pr_webhook",
+  "event": {
+    "correlation_id": "{{correlationId}}",
+    "event_type": "{{eventType}}",
+    "pr_id": "{{resource.pullRequestId}}",
+    "repository_id": "{{resource.repository.id}}",
+    "author": "{{resource.author.displayName}}",
+    "title": "{{resource.title}}",
+    "state": "{{resource.status}}",
+    "created_date": "{{resource.creationDate}}",
+    "url": "{{resource.url}}"
+  }
+}

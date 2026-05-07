@@ -1,0 +1,17 @@
+{
+  "name": "webhook-server",
+  "version": "1.0.0",
+  "description": "Azure DevOps webhook receiver for PR/MR events",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "uuid": "^9.0.0",
+    "winston": "^3.11.0"
+  }
+}
